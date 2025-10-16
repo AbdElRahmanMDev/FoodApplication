@@ -1,20 +1,20 @@
-﻿using Application.Common.Enums;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using Application.Common.Errors;
+
 namespace Application.Common.Results;
 
 
 
-public record RequestResult<T>(T Data, bool IsSuccess, string message, ErrorCode ErrorCode)
+public record RequestResult<T>(T Data, bool IsSuccess, string message, Error ErrorCode)
 {
     public static RequestResult<T> Success(T data, string message = "")
     {
-        return new RequestResult<T>(data, true, message, ErrorCode.None);
+        return new RequestResult<T>(data, true, message, Error.None);
     }
-    public static RequestResult<T> Failure(ErrorCode errorCode = ErrorCode.None,string? message=null)
+    public static RequestResult<T> Failure(Error errorCode, string? message = null)
     {
         return new RequestResult<T>(default!, false, message ?? string.Empty, errorCode);
     }
-  
+
 }
 //public class Result
 //{

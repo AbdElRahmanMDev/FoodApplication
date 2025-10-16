@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Application.DTOs.User
+﻿namespace Application.DTOs.User
 {
     public record UserLoginDto(
       string? email,
       string UserName,
+      string RoleName,
       string Token,
       int ExpireIn
       );

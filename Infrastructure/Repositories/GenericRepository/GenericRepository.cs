@@ -1,14 +1,9 @@
 ﻿using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Restaurants.Domain.Repositories.GenericRepository;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructure.Repositories.GenericRepository
 {
@@ -26,17 +21,23 @@ namespace Infrastructure.Repositories.GenericRepository
 
         public async Task DeleteAsync(T entity)
         {
-             _context.Set<T>().Remove(entity);
+            _context.Set<T>().Remove(entity);
             await _context.SaveChangesAsync();
 
         }
+
+        public IQueryable<T> Get(Expression<Func<T, bool>> expression)
+        {
+            return _context.Set<T>().Where(x => !x.IsDeleted).Where(expression);
+        }
+
 
         public async Task<IEnumerable<T>> GetAllAsync()
         {
             return await _context.Set<T>().ToListAsync();
         }
 
-        public async Task<T?> GetByIdAsync(int id)
+        public async Task<T?> GetByIdAsync(Guid id)
         {
             return await _context.Set<T>().Where(x => x.Id == id).SingleOrDefaultAsync();
         }
@@ -51,16 +52,16 @@ namespace Infrastructure.Repositories.GenericRepository
             return await _context.Set<T>().AnyAsync(expression);
         }
 
-       
+
 
         public IQueryable<T> Query()
         {
             return _context.Set<T>();
         }
 
-        public async Task SaveChanges()
+        public async Task SaveChangesAsync()
         {
-             await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
 
         public async Task SoftDelete(T entity)
@@ -69,9 +70,32 @@ namespace Infrastructure.Repositories.GenericRepository
             await _context.SaveChangesAsync();
         }
 
-        public Task UpdateAsync(int id, T entity)
+
+
+        public virtual void SaveIncluded(T entity, params string[] properties)
         {
-           throw new NotImplementedException();
+            var local = _context.Set<T>().Local
+                .FirstOrDefault(entry => entry.Id == entity.Id);
+
+            EntityEntry entry;
+
+            if (local is null)
+                entry = _context.Entry(entity);
+            else
+                entry = _context.ChangeTracker.Entries<T>().FirstOrDefault(e => e.Entity.Id == entity.Id);
+
+            foreach (var prop in entry.Properties)
+            {
+                if (properties.Contains(prop.Metadata.Name))
+                {
+                    prop.CurrentValue = entity.GetType().GetProperty(prop.Metadata.Name).GetValue(entity);
+                    prop.IsModified = true;
+                }
+            }
+
+            entity.UpdatedAt = DateTime.Now;
         }
+
+
     }
 }

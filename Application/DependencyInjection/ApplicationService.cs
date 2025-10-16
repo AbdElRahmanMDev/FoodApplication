@@ -1,9 +1,6 @@
 ﻿using FluentValidation;
+using Mapster;
 using Microsoft.Extensions.DependencyInjection;
-using MediatR;
-using MediatR.Extensions.FluentValidation.AspNetCore; // ✅ Important!
-using AutoMapper;
-using System.Reflection;
 
 namespace Application.DependencyInjection
 {
@@ -16,6 +13,8 @@ namespace Application.DependencyInjection
             services.AddAutoMapper(typeof(ApplicationService).Assembly);
 
 
+            var config = TypeAdapterConfig.GlobalSettings;
+            config.Scan(appAssembly); // Scan for mapping configurations
             // MediatR
             services.AddMediatR(cfg =>
                 cfg.RegisterServicesFromAssembly(appAssembly));

@@ -1,27 +1,28 @@
 ﻿using Application.Authentication;
 using Domain.Interfaces;
 using Domain.IRepository;
+using FoodApplication.Common.Interfaces;
+using Hangfire;
 using Infrastructure.Authentication;
+using Infrastructure.BackgroundJobs;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
+using Infrastructure.Repositories.GenericRepository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
+using Restaurants.Domain.Repositories.GenericRepository;
 using System.Diagnostics;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructure.DependencyInjection
 {
     public static class InfrastructureServiceRegistration
     {
-        public static IServiceCollection AddInfrastructureService(this IServiceCollection service, string connectionString,IConfiguration configuration)
+        public static IServiceCollection AddInfrastructureService(this IServiceCollection service, string connectionString, IConfiguration configuration)
         {
             service.AddDbContext<ApplicationDbContext>(options =>
                options.UseSqlServer(connectionString)
@@ -29,7 +30,18 @@ namespace Infrastructure.DependencyInjection
                       .EnableSensitiveDataLogging(true)
                       .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
             service.AddScoped<ICategoryRepository, CategoryRepository>();
-            service.AddScoped<IUserRepository,UserRepository>();
+            service.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            service.AddHangfire(config =>
+                config.UseSqlServerStorage(connectionString));
+
+            service.AddScoped<IBackgroundJobService, HangfireBackgroundJobService>();
+
+            service.AddHangfireServer();
+            service.AddScoped<IUserRepository, UserRepository>();
+            service.Configure<JwtOptions>(configuration.GetSection("Jwt"));
+
+            var jwtOptions = configuration.GetSection("Jwt").Get<JwtOptions>();
+
             service.AddSingleton<IJwtProvider, JwtProvider>();
             service.AddAuthentication(options =>
             {
@@ -45,8 +57,8 @@ namespace Infrastructure.DependencyInjection
                     ValidateLifetime = true,
                     ValidateAudience = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:key"]!)),
-                    ValidIssuer = configuration["Jwt:Issuer"],
-                    ValidAudience = configuration["Jwt:Audience"],
+                    ValidIssuer = jwtOptions.Issuer,
+                    ValidAudience = jwtOptions.Audience,
                 };
             }); // Registers JWT Bearer authentication scheme and token validation parameters
             return service;

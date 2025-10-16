@@ -1,7 +1,7 @@
 ﻿using Application.CQRS.Category.Commands;
-using Application.CQRS.User.Commands.Register;
 using Application.DTOs.Category;
 using Application.DTOs.User;
+using Application.Features.Auth.Commands.Register;
 using AutoMapper;
 using Domain.Entities;
 

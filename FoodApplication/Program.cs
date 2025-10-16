@@ -1,5 +1,8 @@
-using Infrastructure.DependencyInjection;
+using Application.Common.User;
 using Application.DependencyInjection;
+using FoodApplication.Middlewares;
+using Hangfire;
+using Infrastructure.DependencyInjection;
 using Serilog;
 using SurveyBasket.API.Middlewares;
 var builder = WebApplication.CreateBuilder(args);
@@ -12,11 +15,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddService();
-builder.Services.AddInfrastructureService(connectionString,builder.Configuration);
+builder.Services.AddScoped<UserState>();
+
+builder.Services.AddInfrastructureService(connectionString, builder.Configuration);
 builder.Host.UseSerilog((context, configuration) =>
 {
     configuration.ReadFrom.Configuration(context.Configuration);
 });
+
+
 
 var app = builder.Build();
 app.UseExceptionMiddleware();
@@ -30,8 +37,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<UserStateInitializerMiddleware>();
+
 
 app.MapControllers();
+app.UseHangfireDashboard("/hangfire");
 
 app.Run();

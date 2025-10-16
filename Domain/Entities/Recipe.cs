@@ -1,25 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Domain.Entities
+﻿namespace Domain.Entities
 {
     public class Recipe : BaseEntity
     {
-        [Required, MaxLength(100)]
-        public string Title { get; set; }
+        public Guid ProductId { get; set; }
+        public Product Product { get; set; }
 
-        public string Description { get; set; }
-        public string Ingredients { get; set; }
-        public string Instructions { get; set; }
+        public List<string> Ingredients { get; set; } = new();   // e.g. ["Tomato Sauce", "Cheese", "Dough"]
+        public string Instructions { get; set; }                 // Optional text
+        public TimeSpan? PreparationTime { get; set; }
 
-        public int UserId { get; set; }
-        public User User { get; set; }
 
-        public ICollection<RecipeCategory> RecipeCategories { get; set; }
-        public ICollection<Favorite> Favorites { get; set; }
     }
 }

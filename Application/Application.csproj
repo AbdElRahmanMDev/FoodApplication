@@ -7,16 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CQRS\Category\Commands\UpdateCategory\" />
-    <Folder Include="CQRS\Category\Events\" />
-    <Folder Include="CQRS\Recipe\Commands\UpdateRecipe\" />
-    <Folder Include="CQRS\Recipe\Commands\DeleteRecipe\" />
-    <Folder Include="CQRS\Recipe\Queries\" />
-    <Folder Include="CQRS\User\Commands\forgot-password\" />
-    <Folder Include="CQRS\User\Commands\change-password\" />
-    <Folder Include="CQRS\User\Commands\Reset-password\" />
-    <Folder Include="CQRS\User\Events\" />
-    <Folder Include="CQRS\User\Queries\" />
+    <Folder Include="Common\Enums\" />
+    <Folder Include="Features\Auth\Commands\AssignRole\" />
+    <Folder Include="Features\Auth\Commands\DeactivateUser\" />
+    <Folder Include="Features\Auth\Commands\RevokeRole\" />
+    <Folder Include="Features\Auth\Commands\UpdateProfile\" />
+    <Folder Include="Features\Category\Commands\UpdateCategory\" />
+    <Folder Include="Features\Category\Events\" />
+    <Folder Include="Features\Recipe\Commands\CreateRecipe\" />
+    <Folder Include="Features\Recipe\Commands\UpdateRecipe\" />
+    <Folder Include="Features\Recipe\Commands\DeleteRecipe\" />
+    <Folder Include="Features\Recipe\Queries\" />
+    <Folder Include="Features\Auth\Commands\ResetPassword\" />
+    <Folder Include="Features\User\Events\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,6 +28,8 @@
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="FluentValidation" Version="12.0.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+    <PackageReference Include="Mapster" Version="7.4.0" />
+    <PackageReference Include="Mapster.DependencyInjection" Version="1.0.1" />
     <PackageReference Include="MediatR" Version="13.0.0" />
     <PackageReference Include="MediatR.Extensions.FluentValidation.AspNetCore" Version="6.0.0" />
     <PackageReference Include="SharpGrip.FluentValidation.AutoValidation.Mvc" Version="1.5.0" />
