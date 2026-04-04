@@ -8,9 +8,9 @@ using Restaurants.Domain.Repositories.GenericRepository;
 
 namespace Application.CQRS.User.Queries.GetAdminNotifications
 {
-    public record GetAdminNotificationsQuery(Guid adminId) : IRequest<RequestResult<List<UserNotication>>>;
+    public record GetAdminNotificationsQuery(Guid adminId) : IRequest<Result<List<UserNotication>>>;
 
-    public class GetAdminNotificationsQueryHandler : IRequestHandler<GetAdminNotificationsQuery, RequestResult<List<UserNotication>>>
+    public class GetAdminNotificationsQueryHandler : IRequestHandler<GetAdminNotificationsQuery, Result<List<UserNotication>>>
     {
         private readonly IGenericRepository<Notification> _notificationRepository;
         public GetAdminNotificationsQueryHandler(IGenericRepository<Notification> notificationRepository)
@@ -20,7 +20,7 @@ namespace Application.CQRS.User.Queries.GetAdminNotifications
 
 
 
-        public Task<RequestResult<List<UserNotication>>> Handle(GetAdminNotificationsQuery request, CancellationToken cancellationToken)
+        public Task<Result<List<UserNotication>>> Handle(GetAdminNotificationsQuery request, CancellationToken cancellationToken)
         {
             var notifications = _notificationRepository
              .Get(x => x.UserId == request.adminId && x.IsRead == false)
@@ -31,7 +31,7 @@ namespace Application.CQRS.User.Queries.GetAdminNotifications
             if (notifications == null || !notifications.Any())
             {
                 return Task.FromResult(
-                    RequestResult<List<UserNotication>>.Failure(
+                    Result.Failure<List<UserNotication>>(
                         NotificationError.NotificationNotFound,
                         "No notifications found for this admin."
                     )
@@ -40,7 +40,7 @@ namespace Application.CQRS.User.Queries.GetAdminNotifications
 
             // Return success result
             return Task.FromResult(
-                RequestResult<List<UserNotication>>.Success(
+                Result<List<UserNotication>>.Success(
                     notifications,
                     "Admin notifications retrieved successfully."
                 )

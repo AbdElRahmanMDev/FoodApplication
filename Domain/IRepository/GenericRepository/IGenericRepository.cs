@@ -9,7 +9,12 @@ namespace Restaurants.Domain.Repositories.GenericRepository
         Task<bool> IsExist(Expression<Func<T, bool>> expression);
         Task<T?> GetWithFilter(Expression<Func<T, bool>> expression);
         Task AddAsync(T entity);
+        IQueryable<T> GetWithInclude(
+            Expression<Func<T, bool>> expression,
+            params Expression<Func<T, object>>[] includes);
         Task SoftDelete(T entity);
+        Task UpdateAsync(T entity);
+
         Task DeleteAsync(T entity);
         Task SaveChangesAsync();
         void SaveIncluded(T entity, params string[] properties);

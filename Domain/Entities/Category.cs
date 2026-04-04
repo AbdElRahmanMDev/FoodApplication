@@ -1,15 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Domain.Entities
+﻿namespace Domain.Entities
 {
     // Represents the food category (Pizza, Drinks, Desserts, etc.).
     public class Category : BaseEntity
     {
-        [Required, MaxLength(50)]
-        public string Name { get; set; }
-        public string Description { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
 
-        public ICollection<Product> Products { get; set; }
+        public ICollection<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
 
     }
 }

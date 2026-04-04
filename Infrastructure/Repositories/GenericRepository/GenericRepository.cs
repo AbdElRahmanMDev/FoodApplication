@@ -25,10 +25,30 @@ namespace Infrastructure.Repositories.GenericRepository
             await _context.SaveChangesAsync();
 
         }
+        public IQueryable<T> GetWithInclude(
+            Expression<Func<T, bool>> expression,
+            params Expression<Func<T, object>>[] includes)
+        {
+            IQueryable<T> query = _context.Set<T>().Where(x => !x.IsDeleted);
+
+            if (includes != null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
+            return query.Where(expression);
+        }
 
         public IQueryable<T> Get(Expression<Func<T, bool>> expression)
         {
             return _context.Set<T>().Where(x => !x.IsDeleted).Where(expression);
+        }
+        public async Task UpdateAsync(T entity)
+        {
+            _context.Set<T>().Update(entity);
         }
 
 
@@ -46,6 +66,9 @@ namespace Infrastructure.Repositories.GenericRepository
         {
             return await _context.Set<T>().Where(expression).SingleOrDefaultAsync();
         }
+
+
+
 
         public async Task<bool> IsExist(Expression<Func<T, bool>> expression)
         {

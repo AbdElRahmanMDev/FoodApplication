@@ -12,8 +12,6 @@ public class User : BaseEntity
     public string Email { get; set; }
 
     public string Country { get; set; }
-
-
     public string PhoneNumber { get; set; }
 
     public UserStatus Status { get; set; } = UserStatus.Pending;
@@ -24,5 +22,4 @@ public class User : BaseEntity
     public Guid RoleId { get; set; }
     public Role Role { get; set; }
 
-    public ICollection<Recipe> Recipes { get; set; }
 }

@@ -12,5 +12,7 @@ namespace Application.Common.Errors
 
         public static readonly Error CategoryAlreadyExist =
             new Error("Category.AlreadyExist", "The category already exist.", StatusCodes.Status400BadRequest);
+        public static readonly Error CategoryNotFound =
+            new Error("Category.NotFound", "The specified category was not found.", StatusCodes.Status404NotFound);
     }
 }

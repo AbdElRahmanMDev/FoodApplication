@@ -8,6 +8,7 @@
 
         public ICollection<CartItem> Items { get; set; }
 
+
         public decimal TotalAmount { get; set; } // Auto-calculated (sum of items)
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }

@@ -5,19 +5,15 @@
     public class Order : BaseEntity
     {
         public Guid UserId { get; set; }
-        public User User { get; set; }
+        public User User { get; set; } = default!;
 
-        public Guid BranchId { get; set; }
-        public Branch Branch { get; set; }
-
-        public ICollection<OrderItem> Items { get; set; }
+        public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
 
         public decimal TotalAmount { get; set; }
-        public string PaymentMethod { get; set; }   // e.g. "Cash", "CreditCard"
-        public string Status { get; set; }          // Pending, Preparing, OnTheWay, Delivered, Canceled
+        public string PaymentMethod { get; set; } = string.Empty;
+        public string Status { get; set; } = "Pending";
 
         public Guid DeliveryAddressId { get; set; }
-        public Address DeliveryAddress { get; set; }
-
+        public Address DeliveryAddress { get; set; } = default!;
     }
 }

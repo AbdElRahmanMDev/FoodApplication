@@ -1,4 +1,5 @@
 ﻿using Application.Authentication;
+using Application.Interfaces;
 using Domain.Interfaces;
 using Domain.IRepository;
 using FoodApplication.Common.Interfaces;
@@ -8,6 +9,7 @@ using Infrastructure.BackgroundJobs;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
 using Infrastructure.Repositories.GenericRepository;
+using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -34,14 +36,23 @@ namespace Infrastructure.DependencyInjection
             service.AddHangfire(config =>
                 config.UseSqlServerStorage(connectionString));
 
+            service.AddHttpContextAccessor();
+
+            service.AddScoped<ICurrentUserService, CurrentUserService>();
+
             service.AddScoped<IBackgroundJobService, HangfireBackgroundJobService>();
 
             service.AddHangfireServer();
+
+
             service.AddScoped<IUserRepository, UserRepository>();
+
             service.Configure<JwtOptions>(configuration.GetSection("Jwt"));
+            service.AddSignalR();
 
+            service.AddScoped<INotificationService, NotificationService>();
             var jwtOptions = configuration.GetSection("Jwt").Get<JwtOptions>();
-
+            service.AddScoped<ICurrentUserService, CurrentUserService>();
             service.AddSingleton<IJwtProvider, JwtProvider>();
             service.AddAuthentication(options =>
             {

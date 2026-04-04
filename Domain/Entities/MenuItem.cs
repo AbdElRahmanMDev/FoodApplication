@@ -1,20 +1,22 @@
 ﻿namespace Domain.Entities
 {
-    //Represents a branch-specific listing of a product — defines price and status.
     public class MenuItem : BaseEntity
     {
-        public Guid ProductId { get; set; }
-        public Product Product { get; set; }
+        // Dish data
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
 
-        public Guid? MenuId { get; set; }
-        public Menu Menu { get; set; }
+        // Grouping
+        public Guid CategoryId { get; set; }
+        public Category Category { get; set; } = default!;
 
-        public Guid BranchId { get; set; }
-        public Branch Branch { get; set; }
+        // Optional grouping without join
+        public string? MenuName { get; set; }  // "Breakfast", "Lunch", ...
 
+        // Selling data
         public decimal Price { get; set; }
         public bool IsAvailable { get; set; } = true;
-
-        public string Notes { get; set; } // optional (e.g., “spicy”, “limited offer”)
+        public string? Notes { get; set; }     // "spicy", "limited offer"
     }
 }

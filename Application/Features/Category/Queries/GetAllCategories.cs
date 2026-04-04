@@ -7,9 +7,9 @@ using MediatR;
 
 namespace Application.CQRS.Category.Queries
 {
-    public record GetAllCategories : IRequest<RequestResult<IEnumerable<CategoryResponseDTO>>>;
+    public record GetAllCategories : IRequest<Result<IEnumerable<CategoryResponseDTO>>>;
 
-    public class GetAllCategoriesHandler : IRequestHandler<GetAllCategories, RequestResult<IEnumerable<CategoryResponseDTO>>>
+    public class GetAllCategoriesHandler : IRequestHandler<GetAllCategories, Result<IEnumerable<CategoryResponseDTO>>>
     {
         private readonly ICategoryRepository _categoryRepository;
         private readonly IMapper _mapper;
@@ -20,14 +20,14 @@ namespace Application.CQRS.Category.Queries
             _mapper = mapper;
             _userState = userState;
         }
-        public async Task<RequestResult<IEnumerable<CategoryResponseDTO>>> Handle(GetAllCategories request, CancellationToken cancellationToken)
+        public async Task<Result<IEnumerable<CategoryResponseDTO>>> Handle(GetAllCategories request, CancellationToken cancellationToken)
         {
             var userId = _userState.Id;
 
 
             var categories = await _categoryRepository.GetAllAsync();
 
-            return RequestResult<IEnumerable<CategoryResponseDTO>>.Success(
+            return Result<IEnumerable<CategoryResponseDTO>>.Success(
                  _mapper.Map<IEnumerable<CategoryResponseDTO>>(categories)
              );
         }

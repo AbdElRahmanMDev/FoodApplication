@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Application.DTOs.Category
+﻿namespace Application.DTOs.Category
 {
-    public record CategoryResponseDTO(string Name);
-    
+    public record CategoryResponseDTO(string Name, string Description);
+
 }

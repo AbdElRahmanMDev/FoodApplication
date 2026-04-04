@@ -12,7 +12,7 @@ namespace FoodApplication.Middlewares
         {
             _next = next;
         }
-
+        //The ASP.NET Core pipeline looks for a public method named Invoke or InvokeAsync in your middleware class when you register it via UseMiddleware<T>().
         public async Task InvokeAsync(HttpContext context, UserState userState)
         {
             var principal = context.User;
@@ -31,7 +31,6 @@ namespace FoodApplication.Middlewares
                 userState.UserName = principal.FindFirstValue(ClaimTypes.Name) ?? string.Empty;
 
             }
-
             await _next(context);
         }
     }

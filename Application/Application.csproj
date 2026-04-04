@@ -8,23 +8,42 @@
 
   <ItemGroup>
     <Folder Include="Common\Enums\" />
-    <Folder Include="Features\Auth\Commands\AssignRole\" />
-    <Folder Include="Features\Auth\Commands\DeactivateUser\" />
-    <Folder Include="Features\Auth\Commands\RevokeRole\" />
-    <Folder Include="Features\Auth\Commands\UpdateProfile\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\CreateOrder\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\DeleteOrder\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\AddOrderItem\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\ClearCart\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\AssignDriverToOrder\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\AutoAssignDriver\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\MarkOrderAsDelivered\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\UpdateOrderStatus\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\PlaceOrder\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\UpdateCartItemQuantity\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\RemoveFromCart\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\UpdateOrderItemQuantity\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\RemoveOrderItem\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Commands\UpdateOrder\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Queries\GetOrderById\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Queries\GetUserOrders\" />
+    <Folder Include="Features\ORDER MANAGEMENT\Queries\GetPendingOrders\" />
+    <Folder Include="Features\UserManagment\Commands\UpdateProfile\" />
+    <Folder Include="Features\UserManagment\Queries\GetUserByIdQuery\" />
+    <Folder Include="Features\UserManagment\Queries\GetUsersByRoleQuery\" />
+    <Folder Include="Features\UserManagment\Queries\GetActiveUsersQuery\" />
+    <Folder Include="Features\UserManagment\Queries\GetAllRolesQuery\" />
+    <Folder Include="Features\UserManagment\Queries\SearchUsersQuery\" />
     <Folder Include="Features\Category\Commands\UpdateCategory\" />
     <Folder Include="Features\Category\Events\" />
     <Folder Include="Features\Recipe\Commands\CreateRecipe\" />
     <Folder Include="Features\Recipe\Commands\UpdateRecipe\" />
     <Folder Include="Features\Recipe\Commands\DeleteRecipe\" />
     <Folder Include="Features\Recipe\Queries\" />
-    <Folder Include="Features\Auth\Commands\ResetPassword\" />
+    <Folder Include="Features\UserManagment\Commands\ResetPassword\" />
     <Folder Include="Features\User\Events\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="12.0.0" />
-    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" />
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="FluentValidation" Version="12.0.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />

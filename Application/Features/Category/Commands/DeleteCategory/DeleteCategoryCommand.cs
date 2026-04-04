@@ -5,9 +5,9 @@ using MediatR;
 
 namespace Application.CQRS.Category.Commands.DeleteCategory
 {
-    public record DeleteRecipeCommand(Guid id) : IRequest<RequestResult<bool>>;
+    public record DeleteRecipeCommand(Guid id) : IRequest<Result<bool>>;
 
-    public class DeleteCategoryHandler : IRequestHandler<DeleteRecipeCommand, RequestResult<bool>>
+    public class DeleteCategoryHandler : IRequestHandler<DeleteRecipeCommand, Result<bool>>
     {
         private readonly ICategoryRepository _categoryRepository;
 
@@ -15,16 +15,16 @@ namespace Application.CQRS.Category.Commands.DeleteCategory
         {
             _categoryRepository = categoryRepository;
         }
-        public async Task<RequestResult<bool>> Handle(DeleteRecipeCommand request, CancellationToken cancellationToken)
+        public async Task<Result<bool>> Handle(DeleteRecipeCommand request, CancellationToken cancellationToken)
         {
             var IsExist = await _categoryRepository.IsExist(x => x.Id == request.id);
             if (!IsExist)
-                return RequestResult<bool>.Failure(CategoryError.NotFound, "Category is Not Found");
+                return Result.Failure<bool>(CategoryError.NotFound, "Category is Not Found");
 
             var category = await _categoryRepository.GetByIdAsync(request.id);
             await _categoryRepository.SoftDelete(category!);
 
-            return RequestResult<bool>.Success(true, "Successfuly Deleted");
+            return Result.Success<bool>(true, "Successfuly Deleted");
 
         }
     }

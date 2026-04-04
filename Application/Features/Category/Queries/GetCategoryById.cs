@@ -7,9 +7,9 @@ using MediatR;
 
 namespace Application.CQRS.Category.Queries
 {
-    public record GetCategoryById(Guid categoryId) : IRequest<RequestResult<CategoryResponseDTO>>;
+    public record GetCategoryById(Guid categoryId) : IRequest<Result<CategoryResponseDTO>>;
 
-    public class GetCategoryByIdHandler : IRequestHandler<GetCategoryById, RequestResult<CategoryResponseDTO>>
+    public class GetCategoryByIdHandler : IRequestHandler<GetCategoryById, Result<CategoryResponseDTO>>
     {
         private readonly ICategoryRepository _categoryRepository;
         private readonly IMapper _mapper;
@@ -20,14 +20,14 @@ namespace Application.CQRS.Category.Queries
             _mapper = mapper;
 
         }
-        public async Task<RequestResult<CategoryResponseDTO>> Handle(GetCategoryById request, CancellationToken cancellationToken)
+        public async Task<Result<CategoryResponseDTO>> Handle(GetCategoryById request, CancellationToken cancellationToken)
         {
             var category = await _categoryRepository.GetByIdAsync(request.categoryId);
             if (category is null)
-                return RequestResult<CategoryResponseDTO>.Failure(CategoryError.NotFound, "Category not found");
+                return Result.Failure<CategoryResponseDTO>(CategoryError.NotFound, "Category not found");
 
             var response = _mapper.Map<CategoryResponseDTO>(category);
-            return RequestResult<CategoryResponseDTO>.Success(response, "Category is found");
+            return Result<CategoryResponseDTO>.Success(response, "Category is found");
 
         }
 
